@@ -12,9 +12,6 @@ with one job, each with real taste and a real point of view. This repo is that
 studio, in the open. Its org chart, its manifesto, and the design system that
 keeps everything looking like one thing.
 
-It's here because the way you build in 2026 is the product now, as much as what
-you ship.
-
 ---
 
 ## The studio
