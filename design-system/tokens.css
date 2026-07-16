@@ -1,0 +1,68 @@
+/* Maze design tokens — the real system behind trymaze.app.
+   The why lives in ../MANIFESTO.md */
+
+:root {
+  /* Color */
+  --ground: #f2f2f2;   /* warm grey page, never pure white */
+  --card:   #ffffff;   /* object sits on white, on grey */
+  --ink:    #141414;   /* near-black, never #000 */
+  --muted:  #6b6b6b;   /* labels, secondary text */
+
+  /* Type */
+  --font: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --tracking-tight: -0.05em;
+
+  --heading-weight: 500;
+  --body-size: 16px;
+  --body-weight: 400;
+  --card-title-size: 14px;
+  --card-title-weight: 500;
+  --label-size: 12px;
+  --label-weight: 400;
+
+  /* Form */
+  --radius-pill: 9999px;
+  --btn-fill: var(--ink);
+  --btn-text: #ffffff;
+  --btn-pad: 8px 16px;
+
+  /* Grid */
+  --grid-cols: 3;
+  --grid-gap: 16px;
+  --card-aspect: 6 / 5;
+
+  /* No shadows. Depth is space and contrast. */
+  --shadow: none;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--body-size);
+  font-weight: var(--body-weight);
+}
+
+h1, h2, h3 {
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.card {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.button {
+  border-radius: var(--radius-pill);
+  background: var(--btn-fill);
+  color: var(--btn-text);
+  padding: var(--btn-pad);
+  box-shadow: var(--shadow);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--grid-gap);
+}
