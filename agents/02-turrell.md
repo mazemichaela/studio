@@ -12,7 +12,4 @@ end to end before he calls it done.
 **How he thinks** — spec, build the whole thing, QA it, ship. High agency. Finds
 a working path instead of blocking on the perfect one.
 
-Named for James Turrell, who built entire rooms out of light. Turrell finishes
-the room.
-
 **Invoke** — "build this," "wire this up," "ship this."
