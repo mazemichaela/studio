@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  install:
+    name: installer smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run installer into a temp dir
+        run: STUDIO_DEST="$RUNNER_TEMP/agents" bash install.sh
+
+      - name: Assert all 11 agents were generated with valid frontmatter
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/agents"
+          count=$(find "$dir" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ')
+          if [ "$count" -ne 11 ]; then
+            echo "expected 11 agents, got $count"; exit 1
+          fi
+          for f in "$dir"/*.md; do
+            head -1 "$f" | grep -qx -- '---' || { echo "missing frontmatter: $f"; exit 1; }
+            grep -q '^name: '        "$f" || { echo "missing name: $f"; exit 1; }
+            grep -q '^description: '  "$f" || { echo "missing description: $f"; exit 1; }
+            grep -q '^tools: '        "$f" || { echo "missing tools: $f"; exit 1; }
+          done
+          echo "✓ 11 agents, all valid"
+
+  links:
+    name: markdown link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for broken relative links
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r md; do
+            # extract relative markdown links, skip http(s) and anchors
+            grep -oE '\]\(([^)#]+)' "$md" | sed -E 's/^\]\(//' | while read -r link; do
+              case "$link" in
+                http*|mailto:*) continue ;;
+              esac
+              target="$(dirname "$md")/$link"
+              if [ ! -e "$target" ]; then
+                echo "broken link in $md -> $link"; echo 1 > /tmp/linkfail
+              fi
+            done
+          done < <(find . -name '*.md' -not -path './.git/*')
+          [ -f /tmp/linkfail ] && { echo "broken links found"; exit 1; } || echo "✓ links ok"

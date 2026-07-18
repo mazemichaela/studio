@@ -1,5 +1,9 @@
 # studio
 
+[![ci](https://github.com/mazemichaela/studio/actions/workflows/ci.yml/badge.svg)](https://github.com/mazemichaela/studio/actions/workflows/ci.yml)
+[![agents](https://img.shields.io/badge/agents-11-141414)](agents/)
+[![license](https://img.shields.io/badge/license-MIT-141414)](LICENSE)
+
 studio is a set of specialist AI agents for building software solo. Each agent
 is one role with one job, owned end to end: architect, builder, web, iOS,
 review, security, hygiene, growth, taste. Together they run the full pipeline,
@@ -8,6 +12,18 @@ decide through ship.
 It's how I build [Maze](https://trymaze.app) and [filmmmmm](https://filmmmmm.com)
 as one person. The workflow layer is built on
 [gstack](https://github.com/gtanner/gstack). The agents and the taste are mine.
+
+## Install
+
+One command drops all eleven agents into your Claude Code:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mazemichaela/studio/main/install.sh | bash
+```
+
+Then invoke one by name, e.g. `/ryo`. The installer generates a valid subagent
+from each role card, so the docs you read and the agents you run are the same
+files. Set `STUDIO_DEST` to install somewhere other than `~/.claude/agents`.
 
 ## Agents
 
@@ -60,5 +76,13 @@ barrier is mostly gone; what's left is taste and judgment. The agents carry the
 judgment, so the work stays complete instead of shortcut, and consistent instead
 of drifting. The taste is enforced by one system, in `design-system/` and
 `MANIFESTO.md`.
+
+## Docs
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — the pipeline, the per-agent loop, install
+  mechanics.
+- [MANIFESTO.md](MANIFESTO.md) — the design point of view.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — the bar for adding or changing an agent.
+- [CHANGELOG.md](CHANGELOG.md) — what shipped, when.
 
 MIT licensed. Fork it, make it yours.
